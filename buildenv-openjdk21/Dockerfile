@@ -1,18 +1,26 @@
 
 # WARNING: generated file, use update.py for updates
 
-FROM fedora:42
+FROM fedora:45
 LABEL org.opencontainers.image.authors="horky@d3s.mff.cuni.cz"
 LABEL maintainer="horky@d3s.mff.cuni.cz"
 LABEL name=renaissance-buildenv
-LABEL version=v19-openjdk21
+LABEL version=v20-openjdk21
 LABEL vendor=renaissance.dev
 LABEL org.opencontainers.image.description "Build environment for Renaissance benchmarks (variant openjdk21)"
 
 RUN dnf -y --setopt install_weak_deps=false --repo fedora --repo updates install ca-certificates git unzip \
-    && dnf -y --setopt install_weak_deps=false --repo fedora --repo updates update
-
-RUN dnf -y --setopt install_weak_deps=false --repo fedora --repo updates install java-21-openjdk-devel \
     && dnf clean all && rm -rf /var/log/*
+
+RUN curl -L "https://download.java.net/java/GA/jdk21.0.2/f2283984656d49d69e91c558476027ac/13/GPL/openjdk-21.0.2_linux-x64_bin.tar.gz" | tar -xz -C /opt \
+    && alternatives --install /usr/bin/java java /opt/jdk-21.0.2/bin/java 10 \
+    && for i in /opt/jdk-21.0.2/bin/*; do \
+        ii="$( basename "$i" )"; \
+        [ "$ii" != "java" ] \
+            && alternatives --add-slave java "/opt/jdk-21.0.2/bin/java" "/usr/bin/$ii" "$ii" "/opt/jdk-21.0.2/bin/$ii"; \
+    done \
+    && mkdir -p /opt/jdk-21.0.2/lib/security/ \
+    && ln -sf /etc/pki/java/cacerts /opt/jdk-21.0.2/lib/security/ \
+    && /opt/jdk-21.0.2/bin/java -version
 
 CMD ["/bin/bash"]

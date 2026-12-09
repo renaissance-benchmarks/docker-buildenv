@@ -1,11 +1,11 @@
 
 # WARNING: generated file, use update.py for updates
 
-FROM fedora:42
+FROM fedora:45
 LABEL org.opencontainers.image.authors="horky@d3s.mff.cuni.cz"
 LABEL maintainer="horky@d3s.mff.cuni.cz"
 LABEL name=renaissance-buildenv
-LABEL version=v19-openjdk11-with-ant-gcc
+LABEL version=v20-openjdk11-with-ant-gcc
 LABEL vendor=renaissance.dev
 LABEL org.opencontainers.image.description "Build environment for Renaissance benchmarks (variant openjdk11-with-ant-gcc)"
 
@@ -22,9 +22,9 @@ RUN curl -L "https://download.java.net/java/GA/jdk11/9/GPL/openjdk-11.0.2_linux-
     && mkdir -p /opt/jdk-11.0.2/lib/security/ \
     && ln -sf /etc/pki/java/cacerts /opt/jdk-11.0.2/lib/security/ \
     && /opt/jdk-11.0.2/bin/java -version \
-    && curl https://downloads.apache.org/ant/binaries/apache-ant-1.10.14-bin.tar.bz2 -o /tmp/apache-ant-1.10.14-bin.tar.bz2 \
-    && tar -xjf /tmp/apache-ant-1.10.14-bin.tar.bz2 -C /opt \
-    && rm -f /tmp/apache-ant-1.10.14-bin.tar.bz2 \
-    && ln -s /opt/apache-ant-1.10.14/bin/ant /usr/local/bin/ant
+    && curl https://downloads.apache.org/ant/binaries/apache-ant-1.10.18-bin.tar.bz2 -o /tmp/apache-ant-1.10.18-bin.tar.bz2 \
+    && tar -xjf /tmp/apache-ant-1.10.18-bin.tar.bz2 -C /opt \
+    && rm -f /tmp/apache-ant-1.10.18-bin.tar.bz2 \
+    && ln -s /opt/apache-ant-1.10.18/bin/ant /usr/local/bin/ant
 
 CMD ["/bin/bash"]
