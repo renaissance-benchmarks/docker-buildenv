@@ -1,11 +1,11 @@
 
 # WARNING: generated file, use update.py for updates
 
-FROM fedora:42
+FROM fedora:45
 LABEL org.opencontainers.image.authors="horky@d3s.mff.cuni.cz"
 LABEL maintainer="horky@d3s.mff.cuni.cz"
 LABEL name=renaissance-buildenv
-LABEL version=v19-openjdk22
+LABEL version=v20-openjdk22
 LABEL vendor=renaissance.dev
 LABEL org.opencontainers.image.description "Build environment for Renaissance benchmarks (variant openjdk22)"
 
